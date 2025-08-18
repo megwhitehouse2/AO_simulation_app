@@ -69,12 +69,24 @@ with st.sidebar:
         )
     
     elif scenario_type == "Referral Volume":
+        # Create percentage labels for min and max
+        min_label = "-10%"
+        max_label = "+50%"
+        
+        # Slider for volume change
         volume_change = st.slider(
             "Volume Change",
-            -0.5, 1.0, 0.0, 0.1,
-            format="%+.0f%%",
-            help="Change in overall referral volume (e.g., +30% means 30% increase)"
+            min_value=-0.1, 
+            max_value=0.5, 
+            value=0.0, 
+            step=0.05,
+            format=None,  # Don't use built-in formatting
+            help="Change in overall referral volume (-10% to +50%)",
+            label_visibility="visible"
         )
+        
+        # Display formatted percentage below slider
+        st.write(f"**Selected volume change: {int(volume_change * 100):+d}%**")
     
     elif scenario_type == "Differential Volume":
         target_group = st.radio(
@@ -82,12 +94,24 @@ with st.sidebar:
             ["ED Patients", "Non-ED Patients"]
         )
         
+        # Create percentage labels for min and max
+        min_label = "-10%"
+        max_label = "+50%"
+        
+        # Slider for differential volume change
         diff_volume_change = st.slider(
             f"{target_group} Volume Change",
-            -0.5, 1.0, 0.0, 0.1,
-            format="%+.0f%%",
-            help=f"Change in {target_group} referral volume while keeping other group constant"
+            min_value=-0.1, 
+            max_value=0.5, 
+            value=0.0, 
+            step=0.05,
+            format=None,  # Don't use built-in formatting
+            help=f"Change in {target_group} referral volume (-10% to +50%)",
+            label_visibility="visible"
         )
+        
+        # Display formatted percentage below slider
+        st.write(f"**Selected {target_group} volume change: {int(diff_volume_change * 100):+d}%**")
 
 # Function to run baseline simulation
 def run_baseline_simulation():
