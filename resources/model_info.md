@@ -1,5 +1,3 @@
-# Assertive Outreach Service Simulation
-
 This simulation models the patient flow through an Assertive Outreach mental health service.
 
 ## Model Description
