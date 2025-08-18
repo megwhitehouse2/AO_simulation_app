@@ -201,7 +201,7 @@ def create_census_plot(auditor, group='all_patients'):
     return fig
 
 
-def create_los_distribution_plot(auditor):
+def create_los_distribution_plot(auditor, group=None):
     """
     Create a box plot comparing length of stay distributions by patient group.
     
@@ -209,6 +209,9 @@ def create_los_distribution_plot(auditor):
     -----------
     auditor : Auditor object
         The auditor from a completed simulation run with LOS data
+    group : str, optional
+        Patient group to plot ('all_patients', 'ed_patients', or 'non_ed_patients')
+        If None, all groups will be shown for comparison
         
     Returns:
     --------
@@ -222,13 +225,17 @@ def create_los_distribution_plot(auditor):
         # No data available
         return go.Figure()
     
+    # Filter data by group if specified
+    if group is not None:
+        los_data = los_data[los_data['patient_group'] == group]
+    
     # Create the figure using plotly express for easier grouping
     fig = px.box(
         los_data, 
         x="patient_group", 
         y="los_days",
         points="outliers",
-        title="Length of Stay Distribution by Patient Group",
+        title="Length of Stay Distribution" + (f" for {group.replace('_', ' ').title()}" if group else " by Patient Group"),
         labels={
             "los_days": "Length of Stay (Days)",
             "patient_group": "Patient Group"
