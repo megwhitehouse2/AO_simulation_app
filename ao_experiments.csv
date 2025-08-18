@@ -1,0 +1,13 @@
+id,name,separate_patient_groups,ed_probability,urgent_referral_probability,routine_referral_delay,urgent_referral_delay,iat_calibration_factor,random_number_set
+1,Base,TRUE,0.5,0.6,5,1,0.841,42
+2,High ED,TRUE,0.7,0.6,5,1,0.841,43
+3,Low ED,TRUE,0.3,0.6,5,1,0.841,44
+4,Combined Patients,FALSE,0.5,0.6,5,1,0.841,45
+5,More Urgent,TRUE,0.5,0.8,5,1,0.841,46
+6,Less Urgent,TRUE,0.5,0.4,5,1,0.841,47
+7,Standard ED/Split Urgent,TRUE,0.5,0.5,5,1,0.841,48
+8,High ED/High Urgent,TRUE,0.8,0.9,5,1,0.841,49
+9,Fast Arrivals (20% more),TRUE,0.5,0.6,5,1,0.7,50
+10,Very Fast Arrivals (40% more),TRUE,0.5,0.6,5,1,0.6,51
+11,Slow Arrivals (20% fewer),TRUE,0.5,0.6,5,1,1.0,52
+12,Very Slow Arrivals (40% fewer),TRUE,0.5,0.6,5,1,1.2,53

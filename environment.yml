@@ -1,0 +1,15 @@
+name: simpy_app
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - pandas=2.2.3
+  - scipy=1.13.1
+  - simpy=4.1.1
+  - plotly=6.3.0
+  - matplotlib=3.10.0
+  - pip=25.0
+  - pip:
+    - streamlit==1.45.1
